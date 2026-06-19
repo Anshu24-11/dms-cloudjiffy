@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/admin/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "apps/admin/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": "apps/admin",
+  "projects": {
+    "admin": {
+      "type": "application",
+      "root": "apps/admin",
+      "entryFile": "main",
+      "sourceRoot": "apps/admin/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/admin/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "mail/templates/**/*.ejs",
+            "outDir": "dist/apps/admin"
+          }
+        ] 
+      }
+    },
+    "dealer": {
+      "type": "application",
+      "root": "apps/dealer",
+      "entryFile": "main",
+      "sourceRoot": "apps/dealer/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/dealer/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "mail/templates/**/*.ejs",
+            "outDir": "dist/apps/dealer"
+          }
+        ]
+      }
+    },
+    "manufacturer": {
+      "type": "application",
+      "root": "apps/manufacturer",
+      "entryFile": "main",
+      "sourceRoot": "apps/manufacturer/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/manufacturer/tsconfig.app.json",
+        "assets": [
+          {
+            "include": "mail/templates/**/*.ejs",
+            "outDir": "dist/apps/manufacturer"
+          }
+        ] 
+      }
+    },
+    "shareable": {
+      "type": "library",
+      "root": "libs/shareable",
+      "entryFile": "index",
+      "sourceRoot": "libs/shareable/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shareable/tsconfig.lib.json"
+      }
+    }
+  }
+}
